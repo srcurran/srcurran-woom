@@ -3,8 +3,12 @@ import { site } from "./meta";
 export const footerContent = {
   heading: "Reach out",
   location: "Based in Portland, Maine 🦞",
-  tech: "Built with Astro + GSAP.",
-  thoughts: { label: "Read my thoughts →", href: "/blog/" },
+  photo: {
+    src: "/work/peace-out.jpg",
+    alt: "Sean throwing up a peace sign in the snow",
+    /** Vertical crop anchor, 0 = top edge, 1 = bottom edge. */
+    focusY: 0.8,
+  },
 } as const;
 
 export interface FooterLink {
@@ -24,5 +28,4 @@ export const contactLinks: ContactLink[] = [
   { label: "207-572-0916", href: "tel:+12075720916" },
   { label: "linkedin.com/in/srcurran", href: "https://www.linkedin.com/in/srcurran", external: true },
   { label: "github.com/srcurran (personal)", href: "https://github.com/srcurran", external: true },
-  { label: "are.na/sean-curran/channels", href: "https://www.are.na/sean-curran/channels", external: true },
 ];

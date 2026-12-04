@@ -202,7 +202,6 @@ export function initDeck(): void {
   let lastView = "";
   const syncNav = () => {
     const railHidden = mobileNav.matches || gutter < RAIL_GUTTER;
-    document.documentElement.classList.toggle("nav-rail-hidden", railHidden);
     const onAbout = lastSection === "about";
     const collapsed = gutter < (onAbout ? LABEL_GUTTER : DECK_LABEL_GUTTER);
     if (sideNav) {
@@ -386,7 +385,7 @@ export function initDeck(): void {
     if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
     const t = event.target as HTMLElement | null;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    if (document.querySelector(".contact-menu:popover-open")) return;
+    if (document.querySelector("[data-site-menu]:popover-open")) return;
     if (document.querySelector("[data-role-details]:popover-open")) {
       if (event.key.startsWith("Arrow")) event.preventDefault();
       return;

@@ -1,6 +1,7 @@
 ---
-import { site, contactLinks, navSections } from "../data/site";
+import { site, menuLinks, menuGroups } from "../data/site";
 import MenuGlyph from "./MenuGlyph.astro";
+import SiteMenuLink from "./SiteMenuLink.astro";
 ---
 
 <header class="site-header">
@@ -10,81 +11,35 @@ import MenuGlyph from "./MenuGlyph.astro";
       <span class="brand__role">{site.role}</span>
     </a>
 
-    <div class="site-header__actions flex row items-center">
-      <nav class="header-contact" aria-label="Contact">
-        <button
-          class="header-link"
-          type="button"
-          popovertarget="contact-menu"
-          aria-haspopup="menu"
-        >
-          Contact
-        </button>
-        <div id="contact-menu" class="contact-menu" popover="auto" data-contact-menu>
-          <ul class="contact-menu__list">
-            {
-              contactLinks.map((link) => (
-                <li>
-                  <a
-                    class="contact-menu__link"
-                    href={link.href}
-                    {...(link.external
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))
-            }
+    <nav class="site-header__actions flex row items-center" aria-label="Site">
+      <button
+        class="header-link menu-toggle"
+        type="button"
+        popovertarget="site-menu"
+        aria-label="Menu"
+        aria-haspopup="menu"
+      >
+        <MenuGlyph />
+      </button>
+      <div id="site-menu" class="site-menu" popover="auto" data-site-menu>
+        <div class="site-menu__body">
+          <ul class="site-menu__list">
+            {menuLinks.map((link) => <SiteMenuLink link={link} />)}
           </ul>
+          {
+            menuGroups.map((group) => (
+              <section class="site-menu__group">
+                <h2 class="site-menu__heading eyebrow">{group.heading}</h2>
+                <ul class="site-menu__list">
+                  {group.links.map((link) => (
+                    <SiteMenuLink link={link} secondary />
+                  ))}
+                </ul>
+              </section>
+            ))
+          }
         </div>
-      </nav>
-
-      <nav class="flex row items-center" aria-label="Sections">
-        <button
-          class="header-link menu-toggle"
-          type="button"
-          popovertarget="section-menu"
-          aria-label="Sections"
-          aria-haspopup="menu"
-        >
-          <MenuGlyph />
-        </button>
-        <div
-          id="section-menu"
-          class="section-menu"
-          popover="auto"
-          style={`--menu-count: ${navSections.length}`}
-        >
-          <div class="section-menu__inner">
-            <div class="section-menu__bar">
-              <button
-                class="section-menu__close"
-                type="button"
-                popovertarget="section-menu"
-                popovertargetaction="hide"
-                aria-label="Close menu"
-              >
-                <MenuGlyph />
-              </button>
-            </div>
-            <ul class="section-menu__list">
-              {navSections.map((section, i) => (
-                <li class="section-menu__item" style={`--i: ${i}`}>
-                  <a
-                    class="section-menu__link"
-                    href={`#${section.id}`}
-                    data-nav-link={section.id}
-                  >
-                    {section.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </nav>
-    </div>
+      </div>
+    </nav>
   </div>
 </header>

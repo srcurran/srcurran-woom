@@ -12,3 +12,32 @@ export const navSections: NavSection[] = [
   { id: "neiman-marcus", label: "Neiman Marcus" },
   { id: "contact", label: "Contact" },
 ];
+
+export interface MenuLink {
+  label: string;
+  href: string;
+  /** Glides the deck to this section rather than jumping to the hash. */
+  section?: string;
+  /** Opens in a new tab. */
+  external?: boolean;
+}
+
+export interface MenuGroup {
+  heading: string;
+  links: MenuLink[];
+}
+
+export const menuLinks: MenuLink[] = [
+  { label: "Contact", href: "#contact", section: "contact" },
+  { label: "Thoughts", href: "/blog/" },
+];
+
+export const menuGroups: MenuGroup[] = [
+  {
+    heading: "Side projects",
+    links: [
+      { label: "MacThing", href: "/macthing/" },
+      { label: "Ohsee QA", href: "https://www.npmjs.com/package/ohsee-qa", external: true },
+    ],
+  },
+];
