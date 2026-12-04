@@ -39,6 +39,7 @@
   --color-ink: var(--slate-950);
   --color-ink-muted: var(--slate-600);
   --color-ink-subtle: var(--slate-500);
+  --color-border-subtle: rgba(0, 0, 0, 0.1);
   --color-border: rgba(0, 0, 0, 0.12);
   --color-border-strong: rgba(0, 0, 0, 0.22);
   --color-placeholder: var(--slate-300);

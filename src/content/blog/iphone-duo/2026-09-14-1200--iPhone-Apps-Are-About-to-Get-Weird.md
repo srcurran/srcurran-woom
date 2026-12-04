@@ -5,6 +5,8 @@ The iPhone Duo is about to break a lot of apps that use custom navigation compon
 
 The Duo moves tabs and toolbars to the side. Apps built with native UI get that for free, but apps that don't are going to be stuck as is.
 
+![The Foyer app on an iPhone and on an iPhone Duo. On the Duo, the bottom tab bar stays across the bottom of the screen instead of moving to the side.](./media/foyer-iphone-and-duo.webp)
+
 This is going to be a big change. For years it was easy to roll your own navigation and not feel out of place. Now, on the Duo, those apps will feel like the ones that clung to skeuomorphism after iOS 7 went flat.
 
 ## Capacitor apps are the most exposed

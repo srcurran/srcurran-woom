@@ -27,7 +27,7 @@ draft: true
 Start writing here. The page supplies the main heading; use ## for sections.
 ```
 
-`draft: true` posts appear in `npm run dev`, but are excluded from production routes and lists. Set it to `false` or remove it to publish. Media files are public even for drafts; do not put private files in this directory. The included example is a draft, so the production blog starts empty.
+`draft: true` posts appear in `npm run dev`, but are excluded from production routes and lists. Set it to `false` or remove it to publish. Media files are public even for drafts; do not put private files in this directory.
 
 Standard Markdown supports headings, paragraphs, lists, links, blockquotes, tables, task lists, inline code, and fenced code blocks with syntax highlighting.
 

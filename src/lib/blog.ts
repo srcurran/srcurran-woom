@@ -12,5 +12,5 @@ export async function getPosts() {
 export type Post = Awaited<ReturnType<typeof getPosts>>[number];
 export const postUrl = (post: Post) => `/blog/${encodeURIComponent(post.slug)}/`;
 export const formatPostDate = (date: Date) => date.toLocaleDateString('en-US', {
-  month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+  month: 'long', year: 'numeric', timeZone: 'UTC',
 });
