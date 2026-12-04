@@ -6,6 +6,7 @@ import blogMedia from './src/plugins/blog-media.mjs';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://srcurran.com',
   adapter: vercel(),
   markdown: { processor: satteri({ hastPlugins: [blogMedia] }) },
   integrations: [

@@ -263,14 +263,31 @@ function trackNamedVisit(): void {
   describeSession({ named: name });
 }
 
+const SOURCE_PARAMS = ["utm_source", "ref", "source"];
+
+function taggedSource(): string | undefined {
+  const params = new URLSearchParams(location.search);
+  for (const key of SOURCE_PARAMS) {
+    const value = params.get(key)?.trim().toLowerCase();
+    if (value) return value;
+  }
+}
+
+function referringHost(): string | undefined {
+  if (!document.referrer) return;
+  const { hostname } = new URL(document.referrer);
+  return hostname.replace(/^www\./, "");
+}
+
 function trackReferrer(): void {
-  if (!document.referrer) {
-    describeSession({ referrer: "direct" });
+  const tagged = taggedSource();
+  if (tagged) {
+    describeSession({ referrer: tagged });
     return;
   }
-  const { hostname } = new URL(document.referrer);
-  if (hostname === location.hostname) return;
-  describeSession({ referrer: hostname.replace(/^www\./, "") });
+  const host = referringHost();
+  if (host === location.hostname.replace(/^www\./, "")) return;
+  describeSession({ referrer: host ?? "direct" });
 }
 
 function trackShaderUse(): void {
@@ -281,7 +298,25 @@ function trackShaderUse(): void {
   });
 }
 
+/**
+ * MacThing (srcurran.com/macthing/) reports into this website too. A visitor who has seen any page
+ * here counts as srcurran.com's, whichever side they started on. The flag tells MacThing's pages
+ * to stop claiming them, and stays put because Umami's sessions outlast a browser tab. The key is
+ * shared with macthing-site's src/scripts/analytics.ts.
+ */
+const AUDIENCE_KEY = "umami-audience";
+
+function claimAudience(): void {
+  try {
+    localStorage.setItem(AUDIENCE_KEY, "srcurran");
+  } catch {
+    // Storage blocked: this page still reports as srcurran.com's.
+  }
+  describeSession({ audience: "srcurran" });
+}
+
 export function initAnalytics(): void {
+  claimAudience();
   engage("browsed");
   trackViewMode();
   trackFurthest();

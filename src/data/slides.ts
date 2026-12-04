@@ -46,8 +46,6 @@ export interface Slide {
   paragraphs?: string[];
   /** Credits pinned to the bottom of a title card. */
   meta?: SlideMetaRow[];
-  /** Makes a mockup card's caption title a link out. */
-  href?: string;
   /** Disciplines listed in a mockup card's caption chin. */
   tasks?: string;
   /** Reviews listed on a quote card. */
@@ -108,7 +106,7 @@ export const slides: Slide[] = [
     fit: "contain",
     onIndex: 2,
     heading: "Welcome screen",
-    tasks: "Animation • design • development",
+    tasks: "0-to-1 launch • animation • design • development",
     background: "var(--gradient-linear-purple)",
     media: [
       {
@@ -271,8 +269,8 @@ export const slides: Slide[] = [
         label: "Links",
         links: [
           {
-            label: "MacThing (Github)",
-            href: "https://github.com/srcurran/MacThing",
+            label: "MacThing",
+            href: "/macthing/",
           },
           { label: "Ohsee.app", href: "https://ohsee.app" },
           {
@@ -293,8 +291,7 @@ export const slides: Slide[] = [
     id: "macthing-now-playing",
     section: "side-projects",
     kind: "mockup",
-    heading: "MacThing",
-    href: "https://github.com/srcurran/MacThing",
+    heading: "[MacThing](/macthing/)",
     tasks: "Concept • design • development",
     media: [
       {
@@ -308,8 +305,7 @@ export const slides: Slide[] = [
     id: "ohsee-compare",
     section: "side-projects",
     kind: "mockup",
-    heading: "Ohsee: CLI diff report",
-    href: "https://ohsee.app",
+    heading: "[Ohsee](https://ohsee.app): CLI diff report",
     tasks: "Concept • design • development",
     media: [
       {
@@ -323,8 +319,7 @@ export const slides: Slide[] = [
     id: "ohsee-app-overview",
     section: "side-projects",
     kind: "mockup",
-    heading: "Ohsee: Desktop app showing captured pages",
-    href: "https://ohsee.app",
+    heading: "[Ohsee](https://ohsee.app): Desktop app showing captured pages",
     tasks: "Concept • design • development",
     media: [
       {
@@ -338,8 +333,7 @@ export const slides: Slide[] = [
     id: "focal-point-resize",
     section: "side-projects",
     kind: "mockup",
-    heading: "Focal Point: Figma Plugin",
-    href: "https://www.figma.com/community/plugin/1661755431369623402/focal-point-resize-dont-recrop",
+    heading: "[Focal Point](https://www.figma.com/community/plugin/1661755431369623402/focal-point-resize-dont-recrop): Figma Plugin",
     tasks: "Concept • design • development",
     media: [
       {
