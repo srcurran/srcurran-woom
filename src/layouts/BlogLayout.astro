@@ -1,0 +1,24 @@
+---
+import Layout from './Layout.astro';
+import { site } from '../data/meta';
+import { blogNav } from '../data/blog';
+import '../styles/blog.css';
+interface Props { title: string; description?: string }
+const current = Astro.url.pathname;
+---
+<Layout title={`${Astro.props.title} — ${site.name}`} description={Astro.props.description}>
+  <header class="blog-header flex row">
+    <a class="brand flex row" href="/" aria-label={site.name}>
+      <span class="brand__name">{site.name}</span>
+      <span class="brand__role">{site.role}</span>
+    </a>
+    <nav class="blog-header__nav flex row" aria-label="Site">
+      {blogNav.map(link => (
+        <a class="header-link" href={link.href} aria-current={current === link.href ? 'page' : undefined}>{link.label}</a>
+      ))}
+    </nav>
+  </header>
+  <div class="blog-shell">
+    <main id="main"><slot /></main>
+  </div>
+</Layout>

@@ -4,6 +4,7 @@ export const footerContent = {
   heading: "Reach out",
   location: "Based in Portland, Maine 🦞",
   tech: "Built with Astro + GSAP.",
+  thoughts: { label: "Read my thoughts →", href: "/blog/" },
 } as const;
 
 export interface FooterLink {

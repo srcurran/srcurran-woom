@@ -1,0 +1,11 @@
+---
+import BlogLayout from '../../layouts/BlogLayout.astro';
+import PostList from '../../components/blog/PostList.astro';
+import { getPosts } from '../../lib/blog';
+import { blogIndex } from '../../data/blog';
+const posts = await getPosts();
+---
+<BlogLayout title={blogIndex.title} description={blogIndex.description}>
+  <h1 class="blog-title">{blogIndex.title}</h1>
+  <PostList posts={posts} />
+</BlogLayout>

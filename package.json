@@ -12,10 +12,13 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.3.2",
     "@astrojs/vercel": "^11.0.20",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.0",
     "astro": "^7.4.7",
-    "gsap": "^3.15.1"
+    "gsap": "^3.15.1",
+    "hast-util-from-html": "^2.0.3",
+    "hast-util-to-html": "^9.0.5"
   }
 }

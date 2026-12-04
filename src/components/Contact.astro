@@ -22,6 +22,11 @@ import { contactLinks, footerContent } from "../data/site";
             </li>
           ))
         }
+        <li>
+          <a class="contact-end__link" href={footerContent.thoughts.href}>
+            {footerContent.thoughts.label}
+          </a>
+        </li>
       </ul>
       <p class="contact-end__copy">{footerContent.location}</p>
       <p class="contact-end__copy caption">{footerContent.tech}</p>
