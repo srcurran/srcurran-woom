@@ -1,7 +1,7 @@
 ---
 import Layout from './Layout.astro';
 import { site } from '../data/meta';
-import { blogNav, blogFooter } from '../data/blog';
+import { blogNav } from '../data/blog';
 import '../styles/blog.css';
 interface Props { title: string; description?: string }
 const current = Astro.url.pathname;
@@ -20,9 +20,5 @@ const current = Astro.url.pathname;
   </header>
   <div class="blog-shell">
     <main id="main"><slot /></main>
-    <footer class="blog-footer flex row">
-      <p class="body-lg text-muted">{blogFooter.lead}</p>
-      <a class="blog-footer__link" href={blogFooter.link.href}>{blogFooter.link.label} →</a>
-    </footer>
   </div>
 </Layout>

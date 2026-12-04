@@ -12,6 +12,8 @@ const blog = defineCollection({
     title: z.string().optional(),
     description: z.string().optional(),
     draft: z.boolean().default(false),
+    /** URL of the same post on LinkedIn, shown as "Also posted on LinkedIn" after the footnotes. */
+    linkedin: z.string().url().optional(),
   }),
 });
 export const collections = { blog };

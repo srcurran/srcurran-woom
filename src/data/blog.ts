@@ -4,8 +4,7 @@ export interface BlogLink {
 }
 
 export const blogNav: BlogLink[] = [
-  { label: "Thoughts", href: "/blog/" },
-  { label: "Actions", href: "/" },
+  { label: "Work", href: "/" },
 ];
 
 export const blogIndex = {
@@ -13,7 +12,8 @@ export const blogIndex = {
   description: "Writing by Sean Curran.",
 };
 
-export const blogFooter = {
-  lead: "Designing and building products end to end.",
-  link: { label: "See my work", href: "/" } satisfies BlogLink,
-};
+export const blogBackLink: BlogLink = { label: "All Thoughts", href: "/blog/" };
+
+export const blogMoreHeading = "Read more";
+
+export const blogCrosspost = { lead: "Also posted on", label: "LinkedIn" };
