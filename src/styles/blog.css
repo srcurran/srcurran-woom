@@ -16,10 +16,7 @@
   gap: var(--space-md);
   margin-bottom: var(--space-2xl);
 }
-.blog-header__nav {
-  gap: var(--space-md);
-  padding-right: var(--space-md);
-}
+.blog-header__nav { gap: var(--space-md); }
 .blog-header__nav [aria-current] { color: var(--color-ink); }
 
 .blog-back {
@@ -142,10 +139,6 @@
 
 @media (max-width: 960px) {
   .blog-shell > * { margin-inline: 0; }
-}
-
-@media (max-width: 760px) {
-  .blog-header__nav { padding-right: 0; }
 }
 
 @media (max-width: 600px) {
