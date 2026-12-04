@@ -28,8 +28,9 @@ export interface MenuGroup {
 }
 
 export const menuLinks: MenuLink[] = [
-  { label: "Contact", href: "#contact", section: "contact" },
+  { label: "Work", href: "/", section: "about" },
   { label: "Thoughts", href: "/blog/" },
+  { label: "Contact", href: "/#contact", section: "contact" },
 ];
 
 export const menuGroups: MenuGroup[] = [

@@ -3,10 +3,6 @@ export interface BlogLink {
   href: string;
 }
 
-export const blogNav: BlogLink[] = [
-  { label: "Work", href: "/" },
-];
-
 export const blogIndex = {
   title: "Thoughts",
   description: "Writing by Sean Curran.",
