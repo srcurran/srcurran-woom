@@ -23,7 +23,7 @@ interface ViewModeDetail {
   deck: string;
 }
 
-const CONTACT_LINKS = ".contact-menu__link, .contact-end__link";
+const CONTACT_LINKS = ".contact-end__link";
 const HERO_LINKS = "[data-hero] a[href]";
 const ROLE_LINKS = "[data-role-link]";
 
@@ -99,9 +99,7 @@ function trackContactClicks(): void {
     if (!link) return;
     const href = link.getAttribute("href") ?? "";
     engage("contacted");
-    track(eventName(clickAction(href), "contact", channelFor(href)), {
-      location: link.classList.contains("contact-menu__link") ? "nav" : "footer",
-    });
+    track(eventName(clickAction(href), "contact", channelFor(href)), { location: "footer" });
   });
 }
 
@@ -149,8 +147,8 @@ function trackPopovers(): void {
     );
   });
 
-  const contactMenu = document.querySelector<HTMLElement>("[data-contact-menu]");
-  if (contactMenu) onPopoverOpen(contactMenu, () => track(eventName("open", "contact_menu")));
+  const siteMenu = document.querySelector<HTMLElement>("[data-site-menu]");
+  if (siteMenu) onPopoverOpen(siteMenu, () => track(eventName("open", "site_menu")));
 }
 
 function trackRoleLinks(): void {

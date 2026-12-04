@@ -22,17 +22,15 @@ import { contactLinks, footerContent } from "../data/site";
             </li>
           ))
         }
-        <li>
-          <a class="contact-end__link" href={footerContent.thoughts.href}>
-            {footerContent.thoughts.label}
-          </a>
-        </li>
       </ul>
       <p class="contact-end__copy">{footerContent.location}</p>
-      <p class="contact-end__copy caption">{footerContent.tech}</p>
     </div>
-    <figure class="contact-end__peace" data-lenticular>
-      <img src="/work/peace-out.jpg" alt="Sean throwing up a peace sign in the snow" loading="lazy" />
+    <figure
+      class="contact-end__peace"
+      data-lenticular
+      style={`--focus-y: ${footerContent.photo.focusY}`}
+    >
+      <img src={footerContent.photo.src} alt={footerContent.photo.alt} loading="lazy" />
       <canvas aria-hidden="true"></canvas>
     </figure>
   </div>

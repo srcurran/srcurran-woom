@@ -118,6 +118,8 @@ export function mountLens(
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
 
+  const focusRaw = getComputedStyle(host).getPropertyValue("--focus-y").trim();
+  const focusY = focusRaw ? Number(focusRaw) : 0.5;
   const setCover = (source: LensSource) => {
     const ia = source.width / source.height;
     const ca = canvas.width / canvas.height;
@@ -126,7 +128,7 @@ export function mountLens(
     if (ia > ca) sx = ca / ia;
     else sy = ia / ca;
     gl.uniform2f(uUvScale, sx, sy);
-    gl.uniform2f(uUvOffset, (1 - sx) / 2, (1 - sy) / 2);
+    gl.uniform2f(uUvOffset, (1 - sx) / 2, (1 - sy) * (1 - focusY));
   };
 
   const refresh = () => {
