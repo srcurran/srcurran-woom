@@ -30,7 +30,7 @@ const ROLE_LINKS = "[data-role-link]";
 const DWELL_MS = 2000;
 const SETTLE_MS = 300;
 
-const ENGAGEMENT = ["browsed", "explored", "clicked_out", "contacted"] as const;
+const ENGAGEMENT = ["no_events", "browsed", "explored", "clicked_out", "contacted"] as const;
 type Engagement = (typeof ENGAGEMENT)[number];
 let engagementRank = -1;
 
@@ -53,6 +53,8 @@ function phrase(value: string): string {
 }
 
 function track(event: string, params?: Record<string, unknown>): void {
+  engage("browsed");
+
   const umami = (window as unknown as { umami?: Umami }).umami;
   if (umami?.track) umami.track(event, params);
 
@@ -75,6 +77,18 @@ function engage(level: Engagement): void {
   if (rank <= engagementRank) return;
   engagementRank = rank;
   describeSession({ engagement: level });
+}
+
+const PRESENCE_INPUTS = ["pointermove", "pointerdown", "wheel", "keydown", "touchstart"];
+
+function trackPresence(): void {
+  const present = (): void => {
+    for (const type of PRESENCE_INPUTS) window.removeEventListener(type, present, true);
+    engage("browsed");
+  };
+  for (const type of PRESENCE_INPUTS) {
+    window.addEventListener(type, present, { capture: true, passive: true });
+  }
 }
 
 function channelFor(href: string): string {
@@ -315,7 +329,8 @@ function claimAudience(): void {
 
 export function initAnalytics(): void {
   claimAudience();
-  engage("browsed");
+  engage("no_events");
+  trackPresence();
   trackViewMode();
   trackFurthest();
   trackContactClicks();
