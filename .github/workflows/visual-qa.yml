@@ -92,6 +92,7 @@ jobs:
 
       - name: Post summary
         if: always() && steps.ohsee.outputs.code != ''
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           CODE: ${{ steps.ohsee.outputs.code }}
@@ -123,7 +124,7 @@ jobs:
 
   approve:
     needs: ohsee
-    if: needs.ohsee.outputs.code == '2'
+    if: always() && needs.ohsee.outputs.code == '2'
     runs-on: ubuntu-latest
     environment: visual-approval
     steps:
