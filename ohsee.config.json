@@ -6,12 +6,12 @@
   "breakpoints": [1440, 960, 375],
   "tests": {
     "local": {
-      "pages": ["/", "/work"]
+      "pages": ["/", "/work", "/blog"]
     },
     "pr": {
       "prodUrl": "http://127.0.0.1:4400",
       "devUrl": "http://127.0.0.1:4401",
-      "pages": ["/", "/work"]
+      "pages": ["/", "/work", "/blog"]
     }
   }
 }
