@@ -54,7 +54,10 @@ jobs:
         id: install
         run: |
           npm install --prefix "$RUNNER_TEMP/ohsee" --no-audit --no-fund "ohsee-qa@$OHSEE_VERSION"
-          echo "playwright=$(node -p 'require(process.argv[1]).version' "$RUNNER_TEMP/ohsee/node_modules/playwright/package.json")" >> "$GITHUB_OUTPUT"
+          ohsee=$(node -p 'require(process.argv[1]).version' "$RUNNER_TEMP/ohsee/node_modules/ohsee-qa/package.json")
+          playwright=$(node -p 'require(process.argv[1]).version' "$RUNNER_TEMP/ohsee/node_modules/playwright/package.json")
+          echo "ohsee=$ohsee" >> "$GITHUB_OUTPUT"
+          echo "playwright=$playwright" >> "$GITHUB_OUTPUT"
 
       - uses: actions/cache@v6
         with:
@@ -96,6 +99,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           CODE: ${{ steps.ohsee.outputs.code }}
+          OHSEE_INSTALLED: ${{ steps.install.outputs.ohsee }}
           PR: ${{ github.event.pull_request.number }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
@@ -105,11 +109,11 @@ jobs:
             cat "$RUNNER_TEMP/ohsee-summary.md" 2>/dev/null || echo "Ohsee wrote no summary (exit $CODE)."
             echo
             if [ "$CODE" = "2" ]; then
-              echo "**Merging needs approval.** Review the changes, then approve the \`visual-approval\` deployment on [the run]($RUN_URL)."
+              echo "**These visual changes are unapproved.** Review them, then approve the \`visual-approval\` deployment on [the run]($RUN_URL) to turn \`gate\` green."
               echo
               echo "To see the screenshots, download the \`ohsee-report\` artifact from the run, unzip it, and run:"
               echo '```bash'
-              echo "npx ohsee-qa@$OHSEE_VERSION open --all --data-dir ./ohsee-data --browser"
+              echo "npx ohsee-qa@$OHSEE_INSTALLED open --all --data-dir ./ohsee-data --browser"
               echo '```'
             fi
           } > comment.md
@@ -145,6 +149,6 @@ jobs:
           elif [ "$CODE" = "2" ] && [ "$APPROVAL" = "success" ]; then
             echo "Visual changes approved."
           else
-            echo "::error::Not mergeable (ohsee exit: ${CODE:-none}, approval: $APPROVAL)"
+            echo "::error::No clean or approved visual diff (ohsee exit: ${CODE:-none}, approval: $APPROVAL)"
             exit 1
           fi
