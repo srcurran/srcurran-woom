@@ -30,3 +30,6 @@ pnpm-debug.log*
 .figma-ref/
 .vercel/
 .env*
+
+# Ohsee agent evidence (pasted into PRs, not committed)
+.ohsee/

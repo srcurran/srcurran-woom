@@ -106,6 +106,15 @@ Every PR into `main` runs `.github/workflows/visual-qa.yml`: it builds `main` an
 
 To check locally before pushing, run `npx ohsee-qa local` with the dev server up — it compares srcurran.com with `localhost:4321`.
 
+Agent sessions get the same check as tools through the `ohsee` MCP server in `.mcp.json`. With the dev server up, after any edit that could touch layout:
+
+1. `ohsee_run` on test `local`, narrowed with `pages` and `breakpoints` to what the edit touched.
+2. `ohsee_get_screenshot` on side `diff` for anything that moved. An unintended change is a regression to fix before going on.
+3. `ohsee_mark_intended`, with a reason, for changes the task asked for, so the next run shows only what's new. Never mark one to make a run look clean.
+4. When the work is done, `ohsee_save_evidence` and paste its `summary.md` into the PR description. The evidence folder (`.ohsee/`) is ignored, not committed.
+
+Marks are the agent's working notes: they stay on the machine, CI reads none of them, and they approve nothing. Every change still counts at the PR's `gate`, and approving `visual-approval` is still the only way through.
+
 ## Git
 
 Branch from `main`, PR into `main`. Don't push to `main`. `dev` is stale — ignore it.
