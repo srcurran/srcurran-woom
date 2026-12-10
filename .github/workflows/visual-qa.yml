@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  OHSEE_VERSION: ^0.1.12
+  OHSEE_VERSION: ^0.1.13
 
 jobs:
   ohsee:

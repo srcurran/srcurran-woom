@@ -3,7 +3,7 @@
     "ohsee": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "ohsee-qa@^0.1.12", "mcp"]
+      "args": ["-y", "ohsee-qa@^0.1.13", "mcp"]
     }
   }
 }
