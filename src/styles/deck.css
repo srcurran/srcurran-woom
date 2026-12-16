@@ -17,7 +17,8 @@ main {
 }
 main:has(.deck__section-title) {
   --deck-lead: calc(
-    var(--section-title-size) * var(--section-title-leading) + var(--section-title-gap)
+    var(--section-title-size) * var(--section-title-leading) +
+      var(--section-title-gap)
   );
 }
 
@@ -222,18 +223,9 @@ main:has(.deck__section-title) {
   align-items: center;
   justify-content: center;
   flex: none;
-  width: var(--icon-sm);
-  height: var(--icon-sm);
-  translate: 0 calc(var(--icon-sm) - 1cap);
+  height: 1ex;
   padding: 0;
   border-radius: var(--radius-full);
-  color: var(--color-ink-subtle);
-  transition: color var(--duration-fast) var(--ease-out);
-}
-.deck__section-info:hover,
-.deck__section-info:focus-visible,
-.deck__section-title:has(.role-details:popover-open) .deck__section-info {
-  color: var(--color-ink);
 }
 
 .info-glyph {
@@ -245,7 +237,7 @@ main:has(.deck__section-title) {
 .info-glyph__ring {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.5;
+  stroke-width: 2;
 }
 
 .role-details {
