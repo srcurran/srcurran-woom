@@ -6,8 +6,7 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
-  id-token: write
+  id-token: write # proves to Ohsee which repository this is; no secret needed
 
 concurrency:
   group: visual-qa-${{ github.event.pull_request.number }}
@@ -20,8 +19,6 @@ jobs:
   ohsee:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    outputs:
-      code: ${{ steps.ohsee.outputs.code }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -93,36 +90,3 @@ jobs:
             ${{ runner.temp }}/ohsee-result.json
             ${{ runner.temp }}/ohsee-summary.md
           if-no-files-found: ignore
-
-      - name: Post summary
-        if: always() && steps.ohsee.outputs.code != ''
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          CODE: ${{ steps.ohsee.outputs.code }}
-          OHSEE_INSTALLED: ${{ steps.install.outputs.ohsee }}
-          PR: ${{ github.event.pull_request.number }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          marker="<!-- ohsee-visual-qa -->"
-          {
-            echo "$marker"
-            cat "$RUNNER_TEMP/ohsee-summary.md" 2>/dev/null || echo "Ohsee wrote no summary (exit $CODE)."
-            echo
-            always() && steps.ohsee.outputs.report-url == ''
-              echo "**These visual changes are unapproved.** Review them, then approve the \`visual-approval\` deployment on [the run]($RUN_URL) to turn \`gate\` green."
-              echo
-              echo "To see the screenshots, download the \`ohsee-report\` artifact from the run, unzip it, and run:"
-              echo '```bash'
-              echo "npx ohsee-qa@$OHSEE_INSTALLED open --all --data-dir ./ohsee-data --browser"
-              echo '```'
-            fi
-          } > comment.md
-          cat comment.md >> "$GITHUB_STEP_SUMMARY"
-          existing=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
-            --jq "[.[] | select(.body | startswith(\"$marker\"))][0].id // empty")
-          if [ -n "$existing" ]; then
-            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$existing" -F body=@comment.md > /dev/null
-          else
-            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@comment.md > /dev/null
-          fi
