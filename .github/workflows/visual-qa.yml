@@ -6,21 +6,19 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
+  id-token: write # proves to Ohsee which repository this is; no secret needed
 
 concurrency:
   group: visual-qa-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
 env:
-  OHSEE_VERSION: ^0.1.13
+  OHSEE_VERSION: next
 
 jobs:
   ohsee:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    outputs:
-      code: ${{ steps.ohsee.outputs.code }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -73,7 +71,7 @@ jobs:
         run: |
           set +e
           "$RUNNER_TEMP/ohsee/node_modules/.bin/ohsee" run pr \
-            --fail-on-changes --json --no-open \
+            --upload --json --no-open \
             --data-dir "$RUNNER_TEMP/ohsee-data" \
             --summary "$RUNNER_TEMP/ohsee-summary.md" > "$RUNNER_TEMP/ohsee-result.json"
           code=$?
@@ -92,63 +90,3 @@ jobs:
             ${{ runner.temp }}/ohsee-result.json
             ${{ runner.temp }}/ohsee-summary.md
           if-no-files-found: ignore
-
-      - name: Post summary
-        if: always() && steps.ohsee.outputs.code != ''
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          CODE: ${{ steps.ohsee.outputs.code }}
-          OHSEE_INSTALLED: ${{ steps.install.outputs.ohsee }}
-          PR: ${{ github.event.pull_request.number }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          marker="<!-- ohsee-visual-qa -->"
-          {
-            echo "$marker"
-            cat "$RUNNER_TEMP/ohsee-summary.md" 2>/dev/null || echo "Ohsee wrote no summary (exit $CODE)."
-            echo
-            if [ "$CODE" = "2" ]; then
-              echo "**These visual changes are unapproved.** Review them, then approve the \`visual-approval\` deployment on [the run]($RUN_URL) to turn \`gate\` green."
-              echo
-              echo "To see the screenshots, download the \`ohsee-report\` artifact from the run, unzip it, and run:"
-              echo '```bash'
-              echo "npx ohsee-qa@$OHSEE_INSTALLED open --all --data-dir ./ohsee-data --browser"
-              echo '```'
-            fi
-          } > comment.md
-          cat comment.md >> "$GITHUB_STEP_SUMMARY"
-          existing=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
-            --jq "[.[] | select(.body | startswith(\"$marker\"))][0].id // empty")
-          if [ -n "$existing" ]; then
-            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$existing" -F body=@comment.md > /dev/null
-          else
-            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@comment.md > /dev/null
-          fi
-
-  approve:
-    needs: ohsee
-    if: always() && needs.ohsee.outputs.code == '2'
-    runs-on: ubuntu-latest
-    environment: visual-approval
-    steps:
-      - run: echo "Visual changes approved."
-
-  gate:
-    needs: [ohsee, approve]
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - name: Decide
-        env:
-          CODE: ${{ needs.ohsee.outputs.code }}
-          APPROVAL: ${{ needs.approve.result }}
-        run: |
-          if [ "$CODE" = "0" ]; then
-            echo "No visual changes."
-          elif [ "$CODE" = "2" ] && [ "$APPROVAL" = "success" ]; then
-            echo "Visual changes approved."
-          else
-            echo "::error::No clean or approved visual diff (ohsee exit: ${CODE:-none}, approval: $APPROVAL)"
-            exit 1
-          fi
