@@ -102,7 +102,9 @@ Every animation checks `prefers-reduced-motion`, and the page must render comple
 
 ## Visual QA
 
-Every PR into `main` runs `.github/workflows/visual-qa.yml`: it builds `main` and the PR, serves both, and diffs them with [Ohsee](https://ohsee.app) (`ohsee.config.json`, test `pr`). A clean diff passes the `gate` check on its own. Visual changes post a summary comment and pause on the `visual-approval` environment; `gate` goes green once that deployment is approved on the run page. A new push restarts the run, so an approval never outlives the diff it covered.
+Every PR into `main` runs `.github/workflows/visual-qa.yml`. Its `ohsee-capture` job builds `main` and the PR, serves both, captures them with [Ohsee](https://ohsee.app) (`ohsee.config.json`, test `pr`), and uploads the run. The Ohsee GitHub app turns that upload into the `Ohsee` check, which is the one the `Ohsee` ruleset requires on `main`. The job is the step that feeds the check, not a second copy of it: delete the workflow and the check goes with it.
+
+A clean diff passes `Ohsee` on its own. Visual changes leave it at "Action required", listed in the check's summary with a link to the report, and it goes green once they're approved in the Ohsee app. The check belongs to the commit it ran on, so a new push starts a fresh run and an approval never outlives the diff it covered.
 
 To check locally before pushing, run `npx ohsee-qa local` with the dev server up — it compares srcurran.com with `localhost:4321`.
 
@@ -113,7 +115,7 @@ Agent sessions get the same check as tools through the `ohsee` MCP server in `.m
 3. `ohsee_mark_intended`, with a reason, for changes the task asked for, so the next run shows only what's new. Never mark one to make a run look clean.
 4. When the work is done, `ohsee_save_evidence` and paste its `summary.md` into the PR description. The evidence folder (`.ohsee/`) is ignored, not committed.
 
-Marks are the agent's working notes: they stay on the machine, CI reads none of them, and they approve nothing. Every change still counts at the PR's `gate`, and approving `visual-approval` is still the only way through.
+Marks are the agent's working notes: they stay on the machine, CI reads none of them, and they approve nothing. Every change still counts at the PR's `Ohsee` check, and approving it in the Ohsee app is still the only way through.
 
 ## Git
 
