@@ -29,7 +29,7 @@ import SiteMenuLink from "./SiteMenuLink.astro";
           {
             menuGroups.map((group) => (
               <section class="site-menu__group">
-                <h2 class="site-menu__heading eyebrow">{group.heading}</h2>
+                <h2 class="site-menu__heading">{group.heading}</h2>
                 <ul class="site-menu__list">
                   {group.links.map((link) => (
                     <SiteMenuLink link={link} secondary />
